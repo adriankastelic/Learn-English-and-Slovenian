@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Slovenščina ↔ English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#111;-webkit-tap-highlight-color:transparent;}
+#app{max-width:600px;margin:0 auto;}
+.screen{display:none;animation:fi 0.25s ease;}
+.screen.active{display:block;}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+
+.learner-bar{background:#111;padding:14px;}
+.learner-toggle{display:flex;background:#2a2a2a;border-radius:36px;padding:5px;}
+.learner-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 10px;border:none;background:none;border-radius:32px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:18px;font-weight:600;color:#888;transition:all 0.2s;line-height:1;}
+.learner-opt.active{background:#fff;color:#111;}
+.flag-icon{font-size:22px;}
+
+.app-header{background:#111;padding:22px 18px 20px;}
+.header-wordmark{font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.02em;}
+.header-sub{font-size:18px;color:#888;margin-top:5px;}
+
+.home-body{padding:18px;}
+.learner-greeting{background:#f4f4f4;border-radius:16px;padding:20px 18px;margin-bottom:22px;}
+.greet-flag{font-size:36px;margin-bottom:10px;}
+.greet-title{font-size:22px;font-weight:700;color:#111;line-height:1.3;}
+.greet-sub{font-size:18px;color:#555;margin-top:6px;line-height:1.5;}
+
+.sec-label{font-size:15px;font-weight:700;color:#999;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+.cat-card{background:#fff;border:2px solid #e0e0e0;border-radius:16px;padding:18px 14px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:12px;}
+.cat-card:hover{border-color:#111;}
+.cc-emoji{font-size:28px;flex-shrink:0;width:36px;text-align:center;}
+.cc-text{flex:1;min-width:0;}
+.cc-name{font-size:18px;font-weight:700;color:#111;line-height:1.25;}
+.cc-count{font-size:14px;color:#aaa;margin-top:3px;}
+
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.mode-btn{background:#111;color:#fff;border:none;border-radius:16px;padding:22px 10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:19px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;transition:background 0.15s;width:100%;}
+.mode-btn:hover{background:#333;}
+.mb-icon{font-size:30px;}
+.mode-btn.outline{background:#fff;color:#111;border:2px solid #e0e0e0;}
+.mode-btn.outline:hover{background:#f5f5f5;border-color:#111;}
+
+.fc-header{background:#111;padding:18px 16px;display:flex;align-items:center;gap:14px;}
+.back-btn{background:rgba(255,255,255,0.15);border:none;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.back-btn:hover{background:rgba(255,255,255,0.25);}
+.fc-hinfo{flex:1;min-width:0;}
+.fc-cat-lbl{color:#888;font-size:14px;font-weight:600;}
+.fc-prog-lbl{color:#fff;font-size:19px;font-weight:700;margin-top:2px;}
+.prog-bar{background:rgba(255,255,255,0.15);border-radius:10px;height:5px;margin-top:7px;}
+.prog-fill{background:#fff;height:100%;border-radius:10px;transition:width 0.4s ease;}
+.fc-badge{background:#fff;color:#111;font-size:14px;font-weight:700;padding:7px 14px;border-radius:22px;flex-shrink:0;white-space:nowrap;}
+
+.fc-body{padding:18px;}
+.cat-banner{background:#111;border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+.cb-emoji{font-size:28px;flex-shrink:0;}
+.cb-name{color:#fff;font-size:19px;font-weight:700;line-height:1.25;}
+.cb-sub{color:#888;font-size:14px;margin-top:3px;}
+
+.flashcard{background:#fff;border:2px solid #e0e0e0;border-radius:20px;overflow:hidden;cursor:pointer;transition:border-color 0.2s;margin-bottom:0;}
+.flashcard:hover{border-color:#888;}
+.card-front{padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;}
+.card-target-flag{font-size:34px;margin-bottom:12px;}
+.card-target-word{font-size:38px;font-weight:700;color:#111;line-height:1.2;letter-spacing:-0.02em;margin-bottom:10px;}
+.card-phonetic{font-size:18px;color:#aaa;font-style:italic;margin-bottom:10px;}
+.card-ctx{font-size:16px;color:#777;background:#f4f4f4;padding:7px 16px;border-radius:22px;display:inline-block;}
+.card-hint{font-size:16px;color:#bbb;margin-top:18px;text-align:center;}
+.card-back{border-top:2px solid #333;background:#111;padding:32px 24px;text-align:center;display:none;flex-direction:column;align-items:center;}
+.card-back.revealed{display:flex;}
+.card-back-flag{font-size:30px;margin-bottom:10px;}
+.card-back-word{font-size:34px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-0.02em;}
+.card-back-label{font-size:14px;color:#888;margin-top:8px;}
+
+.fc-ctrls{display:flex;gap:10px;margin-top:16px;margin-bottom:16px;}
+.ctrl-btn{flex:1;padding:18px 6px;border-radius:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid;}
+.ctrl-btn.know{background:#111;color:#fff;border-color:#111;}
+.ctrl-btn.know:hover{background:#333;}
+.ctrl-btn.again{background:#fff;color:#111;border-color:#ddd;}
+.ctrl-btn.again:hover{border-color:#111;}
+.ctrl-btn.skip{background:#fff;color:#aaa;border-color:#ddd;}
+.ctrl-btn:disabled{opacity:0.35;cursor:default;}
+
+.streak-row{display:flex;justify-content:center;gap:7px;margin-top:4px;}
+.streak-dot{width:12px;height:12px;border-radius:50%;background:#e8e8e8;}
+.streak-dot.good{background:#111;}
+.streak-dot.bad{background:#ccc;border:2px solid #999;}
+
+.q-card{background:#111;border-radius:20px;padding:32px 20px;text-align:center;margin-bottom:18px;}
+.q-label{color:#888;font-size:15px;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;font-weight:600;}
+.q-word{font-size:34px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-0.02em;margin-bottom:10px;}
+.q-lang{color:#777;font-size:16px;}
+
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.ans-btn{background:#fff;border:2px solid #e0e0e0;border-radius:14px;padding:20px 10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:600;color:#111;text-align:center;transition:all 0.15s;line-height:1.35;}
+.ans-btn:hover:not(.correct):not(.wrong):not(.disabled){border-color:#111;}
+.ans-btn.correct{background:#111;border-color:#111;color:#fff;}
+.ans-btn.wrong{background:#f4f4f4;border-color:#ccc;color:#bbb;text-decoration:line-through;}
+.ans-btn.disabled{cursor:default;}
+
+.result-banner{border-radius:14px;padding:18px;text-align:center;font-size:19px;font-weight:700;margin-bottom:16px;display:none;line-height:1.4;}
+.result-banner.cb{background:#111;color:#fff;}
+.result-banner.wb{background:#f4f4f4;color:#666;border:1.5px solid #e0e0e0;}
+.result-banner.show{display:block;}
+.next-btn{width:100%;background:#111;color:#fff;border:none;border-radius:14px;padding:20px;font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;cursor:pointer;transition:background 0.15s;display:none;}
+.next-btn.show{display:block;}
+.next-btn:hover{background:#333;}
+
+.score-wrap{padding:40px 22px;text-align:center;}
+.score-icon{width:96px;height:96px;background:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:42px;}
+.score-title{font-size:32px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;}
+.score-sub{color:#777;font-size:20px;margin-bottom:28px;line-height:1.4;}
+.score-ring-wrap{width:120px;height:120px;margin:0 auto 30px;}
+.score-actions{display:flex;flex-direction:column;gap:12px;}
+.s-btn{padding:20px;border-radius:16px;font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;cursor:pointer;transition:all 0.15s;border:2px solid;}
+.s-btn.primary{background:#111;color:#fff;border-color:#111;}
+.s-btn.primary:hover{background:#333;}
+.s-btn.secondary{background:#fff;color:#111;border-color:#ddd;}
+.s-btn.secondary:hover{border-color:#111;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="learner-bar">
+    <div class="learner-toggle">
+      <button class="learner-opt active" id="en-learner" onclick="setLearner('en')"><span class="flag-icon">🇬🇧</span> Learning Slovenian</button>
+      <button class="learner-opt" id="sl-learner" onclick="setLearner('sl')"><span class="flag-icon">🇸🇮</span> Učim se angleščine</button>
+    </div>
+  </div>
+
+  <div class="screen active" id="home-screen">
+    <div class="app-header">
+      <div class="header-wordmark">Slovenščina ↔ English</div>
+      <div class="header-sub" id="home-header-sub">Dinner table phrases for beginners</div>
+    </div>
+    <div class="home-body">
+      <div class="learner-greeting">
+        <div class="greet-flag" id="greet-flag">🇬🇧</div>
+        <div class="greet-title" id="greet-title">Welcome! You're learning Slovenian.</div>
+        <div class="greet-sub" id="greet-sub">Pick a topic below to start with flashcards or a quiz.</div>
+      </div>
+      <div class="sec-label" id="lbl-topics">Choose a topic</div>
+      <div class="cat-grid" id="cat-grid"></div>
+      <div class="sec-label" id="lbl-practice">Practice mode</div>
+      <div class="mode-row">
+        <button class="mode-btn outline" onclick="startFlashcards('all')"><span class="mb-icon">🃏</span><span id="lbl-fc-btn">Flashcards</span></button>
+        <button class="mode-btn" onclick="startQuiz('all')"><span class="mb-icon">🎯</span><span id="lbl-qz-btn">Quiz me!</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="fc-screen">
+    <div class="fc-header">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div class="fc-hinfo">
+        <div class="fc-cat-lbl" id="fc-cat-lbl">Flashcards</div>
+        <div class="fc-prog-lbl" id="fc-prog-lbl">Card 1 of 12</div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="fc-badge" id="fc-badge">SL first</div>
+    </div>
+    <div class="fc-body">
+      <div class="cat-banner">
+        <div class="cb-emoji" id="cb-emoji">🃏</div>
+        <div><div class="cb-name" id="cb-name">All phrases</div><div class="cb-sub" id="cb-sub">Tap card to reveal translation</div></div>
+      </div>
+      <div class="flashcard" id="flashcard" onclick="handleCardClick()">
+        <div class="card-front">
+          <div class="card-target-flag" id="card-target-flag">🇸🇮</div>
+          <div class="card-target-word" id="card-target-word">Živjo!</div>
+          <div class="card-phonetic" id="card-phonetic">ZHIV-yo</div>
+          <div class="card-ctx" id="card-ctx">Informal greeting</div>
+          <div class="card-hint" id="card-hint">Tap anywhere to reveal English →</div>
+        </div>
+        <div class="card-back" id="card-back">
+          <div class="card-back-flag" id="card-back-flag">🇬🇧</div>
+          <div class="card-back-word" id="card-back-word">Hello!</div>
+          <div class="card-back-label" id="card-back-label">English translation</div>
+        </div>
+      </div>
+      <div class="fc-ctrls">
+        <button class="ctrl-btn again" id="btn-again" onclick="markAgain()" disabled>↩ <span id="lbl-again">Again</span></button>
+        <button class="ctrl-btn skip" onclick="nextCard()">→ <span id="lbl-skip">Skip</span></button>
+        <button class="ctrl-btn know" id="btn-know" onclick="markKnow()" disabled>✓ <span id="lbl-know">Got it</span></button>
+      </div>
+      <div class="streak-row" id="streak-row"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="quiz-screen">
+    <div class="fc-header">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div class="fc-hinfo">
+        <div class="fc-cat-lbl" id="qz-cat-lbl">Quiz</div>
+        <div class="fc-prog-lbl" id="qz-prog-lbl">Question 1 of 10</div>
+        <div class="prog-bar"><div class="prog-fill" id="qz-prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="fc-badge" id="qz-score-badge">0 / 0</div>
+    </div>
+    <div class="fc-body" style="padding:18px;">
+      <div class="q-card">
+        <div class="q-label" id="q-label">What does this mean?</div>
+        <div class="q-word" id="q-word">Dober dan</div>
+        <div class="q-lang" id="q-lang">🇸🇮 Slovenian phrase</div>
+      </div>
+      <div class="ans-grid" id="ans-grid"></div>
+      <div class="result-banner" id="result-banner"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <div class="screen" id="score-screen">
+    <div class="score-wrap">
+      <div class="score-icon">🏔️</div>
+      <div class="score-title" id="score-title">Odlično!</div>
+      <div class="score-sub" id="score-sub">You scored 8 out of 10</div>
+      <svg class="score-ring-wrap" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#e8e8e8" stroke-width="7"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#111" stroke-width="7"
+          stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round"
+          transform="rotate(-90 50 50)" id="score-ring"/>
+        <text x="50" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="#111" font-family="DM Sans,sans-serif" id="score-pct">80%</text>
+        <text x="50" y="61" text-anchor="middle" font-size="10" fill="#999" font-family="DM Sans,sans-serif" id="score-lbl">score</text>
+      </svg>
+      <div class="score-actions">
+        <button class="s-btn primary" id="btn-retry" onclick="retryQuiz()">Try again</button>
+        <button class="s-btn secondary" id="btn-home" onclick="goHome()">Back to topics</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+const T={
+  en:{
+    headerSub:"Dinner table phrases for beginners",greetTitle:"Welcome! You're learning Slovenian.",greetSub:"Pick a topic below to start with flashcards or a quiz.",
+    lblTopics:"Choose a topic",lblPractice:"Practice mode",lblFcBtn:"Flashcards",lblQzBtn:"Quiz me!",
+    cardSubtitle:"Tap card to reveal translation",tapHint:"Tap anywhere to reveal English →",
+    btnAgain:"Again",btnSkip:"Skip",btnKnow:"Got it",
+    fcDoneWord:"Done! Odlično!",fcDonePhonetic:"od-LICH-no",
+    qLabel:"What does this mean in English?",qLangLabel:"🇸🇮 Slovenian phrase",
+    correctMsg:"✓ Correct! Odlično!",wrongPrefix:"✗ Not quite. Answer: ",
+    nextBtn:"Next question →",scoreLbl:"score",
+    scoreOf:(s,t)=>`You scored ${s} out of ${t}`,retryBtn:"Try again",homeBtn:"Back to topics",
+    scoreMsgs:[[0,40,"Keep trying!"],[40,60,"Getting there!"],[60,80,"Zelo dobro!"],[80,101,"Odlično!"]],
+    badge:"SL first",fcCatLbl:"Flashcards",qzCatLbl:"Quiz",
+    cardOf:(i,t)=>`Card ${i} of ${t}`,qOf:(i,t)=>`Question ${i} of ${t}`,
+    knownReview:(k,a)=>`${k} known · ${a} to review`,
+    revealLabel:"English translation",targetFlag:"🇸🇮",nativeFlag:"🇬🇧",
+    targetLang:"sl",nativeLang:"en",
+    cats:{greetings:{name:"Greetings & hellos",count:"12 phrases"},feelings:{name:"Feelings & emotions",count:"10 phrases"},food:{name:"Food & drink",count:"12 phrases"},family:{name:"Family talk",count:"10 phrases"},day:{name:"Your day",count:"10 phrases"},dinner:{name:"Dinner table",count:"12 phrases"},all:{name:"All phrases",count:""}}
+  },
+  sl:{
+    headerSub:"Fraze za večerjo za začetnike",greetTitle:"Dobrodošli! Učite se angleščine.",greetSub:"Izberite temo spodaj za kartice ali kviz.",
+    lblTopics:"Izberite temo",lblPractice:"Način vadbe",lblFcBtn:"Kartice",lblQzBtn:"Kviz!",
+    cardSubtitle:"Tapnite kartico za prevod",tapHint:"Tapnite za prikaz angleščine →",
+    btnAgain:"Znova",btnSkip:"Preskoči",btnKnow:"Znam",
+    fcDoneWord:"Konec! Odlično!",fcDonePhonetic:"od-LÍCH-no",
+    qLabel:"Kaj to pomeni v angleščini?",qLangLabel:"🇬🇧 Angleška fraza",
+    correctMsg:"✓ Pravilno! Odlično!",wrongPrefix:"✗ Ni prav. Odgovor: ",
+    nextBtn:"Naslednje →",scoreLbl:"rezultat",
+    scoreOf:(s,t)=>`Dosegli ste ${s} od ${t}`,retryBtn:"Poskusi znova",homeBtn:"Nazaj na teme",
+    scoreMsgs:[[0,40,"Nadaljujte!"],[40,60,"Na pravi poti!"],[60,80,"Zelo dobro!"],[80,101,"Odlično!"]],
+    badge:"EN first",fcCatLbl:"Kartice",qzCatLbl:"Kviz",
+    cardOf:(i,t)=>`Kartica ${i} od ${t}`,qOf:(i,t)=>`Vprašanje ${i} od ${t}`,
+    knownReview:(k,a)=>`${k} znam · ${a} za ponovitev`,
+    revealLabel:"Angleška beseda",targetFlag:"🇬🇧",nativeFlag:"🇸🇮",
+    targetLang:"en",nativeLang:"sl",
+    cats:{greetings:{name:"Pozdravi",count:"12 fraz"},feelings:{name:"Čustva",count:"10 fraz"},food:{name:"Hrana in pijača",count:"12 fraz"},family:{name:"Družina",count:"10 fraz"},day:{name:"Vaš dan",count:"10 fraz"},dinner:{name:"Večerja",count:"12 fraz"},all:{name:"Vse fraze",count:""}}
+  }
+};
+
+const catEmoji={greetings:"👋",feelings:"💛",food:"🍲",family:"👨‍👩‍👧",day:"☀️",dinner:"🕯️",all:"🃏"};
+const catKeys=["greetings","feelings","food","family","day","dinner"];
+
+const phrases={
+  greetings:[
+    {en:"Hello!",sl:"Živjo!",phonetic:"ZHIV-yo",context:{en:"Informal greeting",sl:"Neformalni pozdrav"}},
+    {en:"Good morning!",sl:"Dobro jutro!",phonetic:"DO-bro YU-tro",context:{en:"Morning greeting",sl:"Jutranji pozdrav"}},
+    {en:"Good day!",sl:"Dober dan!",phonetic:"DO-ber dan",context:{en:"Formal greeting",sl:"Formalni pozdrav"}},
+    {en:"Good evening!",sl:"Dober večer!",phonetic:"DO-ber VEH-cher",context:{en:"Evening greeting",sl:"Večerni pozdrav"}},
+    {en:"Goodbye!",sl:"Nasvidenje!",phonetic:"nas-vi-DEN-ye",context:{en:"Formal farewell",sl:"Formalno slovo"}},
+    {en:"Bye!",sl:"Adijo!",phonetic:"ah-DEE-yo",context:{en:"Informal farewell",sl:"Neformalno slovo"}},
+    {en:"How are you?",sl:"Kako ste?",phonetic:"KA-ko steh",context:{en:"Formal, to an elder",sl:"Uradno, starejši osebi"}},
+    {en:"I'm well, thank you.",sl:"Dobro sem, hvala.",phonetic:"DO-bro sem HVA-la",context:{en:"Common response",sl:"Pogost odgovor"}},
+    {en:"Nice to meet you!",sl:"Me veseli!",phonetic:"meh veh-SEH-lee",context:{en:"When meeting someone",sl:"Ob spoznavanju"}},
+    {en:"Welcome!",sl:"Dobrodošli!",phonetic:"do-bro-DOSH-lee",context:{en:"Welcoming someone",sl:"Dobrodošlica"}},
+    {en:"Please come in.",sl:"Prosim, vstopite.",phonetic:"PRO-sim VSTOP-ee-teh",context:{en:"Inviting in",sl:"Vabilo naprej"}},
+    {en:"See you tomorrow.",sl:"Se vidimo jutri.",phonetic:"se VEE-dee-mo YU-tree",context:{en:"Parting phrase",sl:"Poslovilna fraza"}}
+  ],
+  feelings:[
+    {en:"I'm happy.",sl:"Sem srečna.",phonetic:"sem SRECH-na",context:{en:"Expressing happiness",sl:"Izražanje sreče"}},
+    {en:"I'm tired.",sl:"Sem utrujena.",phonetic:"sem u-TRU-ye-na",context:{en:"Feeling tired",sl:"Utrujenost"}},
+    {en:"I'm hungry!",sl:"Lačna sem!",phonetic:"LA-chna sem",context:{en:"At the table",sl:"Pri mizi"}},
+    {en:"That's delicious!",sl:"To je okusno!",phonetic:"to ye OK-us-no",context:{en:"Praising food",sl:"Pohvala hrani"}},
+    {en:"I love this.",sl:"To mi je všeč.",phonetic:"to mee ye VSHECH",context:{en:"Expressing enjoyment",sl:"Izražanje užitka"}},
+    {en:"Thank you so much.",sl:"Najlepša hvala.",phonetic:"nay-LEP-sha HVA-la",context:{en:"Warm gratitude",sl:"Topla hvaležnost"}},
+    {en:"You're so kind.",sl:"Ste tako prijazni.",phonetic:"steh TA-ko pree-YAZ-nee",context:{en:"Formal compliment",sl:"Formalni kompliment"}},
+    {en:"I'm comfortable.",sl:"Dobro se počutim.",phonetic:"DO-bro se po-CHU-teem",context:{en:"Feeling at ease",sl:"Ugodje"}},
+    {en:"I feel at home.",sl:"Počutim se kot doma.",phonetic:"po-CHU-teem se kot DO-ma",context:{en:"Feeling welcome",sl:"Domačnost"}},
+    {en:"This makes me happy.",sl:"To me veseli.",phonetic:"to me veh-SEH-lee",context:{en:"Positive feeling",sl:"Pozitivno čustvo"}}
+  ],
+  food:[
+    {en:"It's delicious!",sl:"Je odlično!",phonetic:"ye od-LICH-no",context:{en:"Praising the meal",sl:"Pohvala obroku"}},
+    {en:"Can I have more?",sl:"Lahko dobim še?",phonetic:"LA-ko do-BEEM sheh",context:{en:"Asking for seconds",sl:"Prosnja za več"}},
+    {en:"What is this?",sl:"Kaj je to?",phonetic:"ky ye to",context:{en:"Asking about food",sl:"Vprašanje o hrani"}},
+    {en:"I like this very much.",sl:"To mi je zelo všeč.",phonetic:"to mee ye ZEH-lo VSHECH",context:{en:"Enthusiasm for food",sl:"Navdušenje nad hrano"}},
+    {en:"Bon appétit!",sl:"Dober tek!",phonetic:"DO-ber tek",context:{en:"Before eating",sl:"Pred jedjo"}},
+    {en:"Cheers!",sl:"Na zdravje!",phonetic:"na ZDRAV-ye",context:{en:"Toasting glasses",sl:"Nazdravljanje"}},
+    {en:"More bread, please.",sl:"Še kruha, prosim.",phonetic:"sheh KRU-ha PRO-sim",context:{en:"Asking for bread",sl:"Prosnja za kruh"}},
+    {en:"Can you pass the salt?",sl:"Mi lahko podate sol?",phonetic:"mee LA-ko po-DA-te sol",context:{en:"At the table",sl:"Pri mizi"}},
+    {en:"I'm full, thank you.",sl:"Sita sem, hvala.",phonetic:"SIT-a sem HVA-la",context:{en:"Politely declining",sl:"Vljudna zavrnitev"}},
+    {en:"What a wonderful meal!",sl:"Kakšen čudovit obrok!",phonetic:"KAK-shen chu-do-VIT OB-rok",context:{en:"Complimenting cooking",sl:"Pohvala kuhanju"}},
+    {en:"Did you cook this?",sl:"Ste to skuhali vi?",phonetic:"steh to SKU-ha-lee vee",context:{en:"Asking who cooked",sl:"Kdo je kuhalo"}},
+    {en:"The soup is wonderful.",sl:"Juha je čudovita.",phonetic:"YU-ha ye chu-do-VEE-ta",context:{en:"Complimenting soup",sl:"Pohvala juhi"}}
+  ],
+  family:[
+    {en:"My grandmother",sl:"Moja babica",phonetic:"MO-ya BA-bi-tsa",context:{en:"Family member",sl:"Družinski član"}},
+    {en:"My girlfriend",sl:"Moja punca",phonetic:"MO-ya PUN-tsa",context:{en:"Romantic partner",sl:"Romantični partner"}},
+    {en:"This is my family.",sl:"To je moja družina.",phonetic:"to ye MO-ya DRU-zhee-na",context:{en:"Introducing family",sl:"Predstavitev družine"}},
+    {en:"You are very kind.",sl:"Ste zelo prijazni.",phonetic:"steh ZEH-lo pree-YAZ-nee",context:{en:"Complimenting elder",sl:"Pohvala starejšemu"}},
+    {en:"Your home is beautiful.",sl:"Vaš dom je lep.",phonetic:"vash dom ye lep",context:{en:"Complimenting home",sl:"Pohvala domu"}},
+    {en:"We are family now.",sl:"Zdaj smo družina.",phonetic:"zdye smo DRU-zhee-na",context:{en:"Warm family moment",sl:"Topli trenutek"}},
+    {en:"Thank you for having me.",sl:"Hvala za povabilo.",phonetic:"HVA-la za po-va-BEE-lo",context:{en:"Guest gratitude",sl:"Zahvala gosta"}},
+    {en:"You have a lovely family.",sl:"Imate čudovito družino.",phonetic:"ee-MA-te chu-do-VEE-to",context:{en:"Compliment to host",sl:"Kompliment gostitelju"}},
+    {en:"I'm glad to meet you.",sl:"Vesela sem, da sva se spoznali.",phonetic:"veh-SEH-la sem",context:{en:"Meeting family",sl:"Spoznavanje družine"}},
+    {en:"She is a wonderful person.",sl:"Je čudovita oseba.",phonetic:"ye chu-do-VEE-ta o-SEH-ba",context:{en:"Complimenting someone",sl:"Pohvala osebi"}}
+  ],
+  day:[
+    {en:"How was your day?",sl:"Kako je bil vaš dan?",phonetic:"KA-ko ye bil vash dan",context:{en:"Asking about the day",sl:"Vprašanje o dnevu"}},
+    {en:"I had a good day.",sl:"Imel sem lep dan.",phonetic:"ee-MEL sem lep dan",context:{en:"Positive response",sl:"Pozitiven odgovor"}},
+    {en:"I was busy today.",sl:"Danes sem bil zaseden.",phonetic:"DA-nes sem bil za-SEH-den",context:{en:"Busy day",sl:"Zaseden dan"}},
+    {en:"I went for a walk.",sl:"Šel sem na sprehod.",phonetic:"shel sem na SPREH-hod",context:{en:"Daily activity",sl:"Dnevna dejavnost"}},
+    {en:"The weather is nice.",sl:"Lepo vreme je.",phonetic:"LEH-po VREH-me ye",context:{en:"Talking about weather",sl:"Pogovor o vremenu"}},
+    {en:"I'm looking forward to dinner.",sl:"Veselim se večerje.",phonetic:"veh-SEH-lim se veh-CHER-ye",context:{en:"Anticipating dinner",sl:"Pričakovanje večerje"}},
+    {en:"Did you sleep well?",sl:"Ste dobro spali?",phonetic:"steh DO-bro SPA-lee",context:{en:"Morning question",sl:"Jutranje vprašanje"}},
+    {en:"It's a beautiful evening.",sl:"Je lep večer.",phonetic:"ye lep VEH-cher",context:{en:"Evening observation",sl:"Večerno opažanje"}},
+    {en:"I relaxed at home.",sl:"Spočil sem se doma.",phonetic:"spo-CHEEL sem se DO-ma",context:{en:"Restful day",sl:"Počiten dan"}},
+    {en:"What did you do today?",sl:"Kaj ste počeli danes?",phonetic:"ky steh po-CHEEL-ee DA-nes",context:{en:"Asking about activities",sl:"O dejavnostih danes"}}
+  ],
+  dinner:[
+    {en:"Please sit down.",sl:"Prosim, sedite.",phonetic:"PRO-sim seh-DEE-te",context:{en:"Inviting to table",sl:"Vabilo k mizi"}},
+    {en:"Dinner is ready!",sl:"Večerja je pripravljena!",phonetic:"veh-CHER-ya ye pree-prav-LYE-na",context:{en:"Calling to dinner",sl:"Klic k večerji"}},
+    {en:"Can I help you?",sl:"Vam lahko pomagam?",phonetic:"vam LA-ko po-MA-gam",context:{en:"Offering help",sl:"Ponudba pomoči"}},
+    {en:"This smells wonderful.",sl:"To diši čudovito.",phonetic:"to dee-SHEE chu-do-VEE-to",context:{en:"Reacting to aroma",sl:"Reakcija na vonj"}},
+    {en:"You are an excellent cook.",sl:"Ste odlična kuharica.",phonetic:"steh od-LICH-na ku-ha-REE-tsa",context:{en:"Complimenting cooking",sl:"Pohvala kuhanju"}},
+    {en:"Shall I pour wine?",sl:"Naj natočim vino?",phonetic:"nay na-TO-chim VEE-no",context:{en:"Offering to pour",sl:"Ponudba natakanja"}},
+    {en:"Pass me the bread, please.",sl:"Podajte mi kruh, prosim.",phonetic:"po-DAY-te mee kruh PRO-sim",context:{en:"Table request",sl:"Prosnja pri mizi"}},
+    {en:"Let's eat together.",sl:"Jejmo skupaj.",phonetic:"YEY-mo SKU-pay",context:{en:"Invitation to eat",sl:"Povabilo k jedi"}},
+    {en:"Thank you for the dinner.",sl:"Hvala za večerjo.",phonetic:"HVA-la za veh-CHER-yo",context:{en:"Post-dinner thanks",sl:"Zahvala po večerji"}},
+    {en:"Can I have the recipe?",sl:"Lahko dobim recept?",phonetic:"LA-ko do-BEEM REH-tsept",context:{en:"Asking for recipe",sl:"Prosnja za recept"}},
+    {en:"Everything was perfect.",sl:"Vse je bilo popolno.",phonetic:"vse ye BEE-lo po-POL-no",context:{en:"Complimenting everything",sl:"Pohvala vsemu"}},
+    {en:"This recipe is wonderful.",sl:"Ta recept je čudovit.",phonetic:"ta REH-tsept ye chu-do-VIT",context:{en:"About the recipe",sl:"O receptu"}}
+  ]
+};
+
+let learner='en',currentCards=[],cardIdx=0,isRevealed=false,known=[],again=[];
+let quizCards=[],qIdx=0,qScore=0,qAnswered=false,currentCat='all';
+function tx(){return T[learner];}
+
+function buildCatGrid(){
+  const grid=document.getElementById('cat-grid');grid.innerHTML='';
+  catKeys.forEach(k=>{
+    const m=tx().cats[k];
+    const c=document.createElement('div');c.className='cat-card';c.onclick=()=>startFlashcards(k);
+    c.innerHTML=`<div class="cc-emoji">${catEmoji[k]}</div><div class="cc-text"><div class="cc-name">${m.name}</div><div class="cc-count">${m.count}</div></div>`;
+    grid.appendChild(c);
+  });
+}
+
+function setLearner(l){
+  learner=l;
+  document.getElementById('en-learner').classList.toggle('active',l==='en');
+  document.getElementById('sl-learner').classList.toggle('active',l==='sl');
+  const x=tx();
+  document.getElementById('home-header-sub').textContent=x.headerSub;
+  document.getElementById('greet-flag').textContent=l==='en'?'🇬🇧':'🇸🇮';
+  document.getElementById('greet-title').textContent=x.greetTitle;
+  document.getElementById('greet-sub').textContent=x.greetSub;
+  document.getElementById('lbl-topics').textContent=x.lblTopics;
+  document.getElementById('lbl-practice').textContent=x.lblPractice;
+  document.getElementById('lbl-fc-btn').textContent=x.lblFcBtn;
+  document.getElementById('lbl-qz-btn').textContent=x.lblQzBtn;
+  buildCatGrid();
+}
+
+function getAllPhrases(){return Object.values(phrases).flat();}
+function getPhrases(cat){return cat==='all'?getAllPhrases():(phrases[cat]||[]);}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goHome(){show('home-screen');}
+
+function startFlashcards(cat){
+  currentCat=cat;currentCards=shuffle(getPhrases(cat));
+  cardIdx=0;isRevealed=false;known=[];again=[];
+  const x=tx();
+  document.getElementById('fc-cat-lbl').textContent=x.fcCatLbl;
+  document.getElementById('fc-badge').textContent=x.badge;
+  document.getElementById('cb-emoji').textContent=catEmoji[cat];
+  document.getElementById('cb-name').textContent=x.cats[cat]?x.cats[cat].name:x.cats.all.name;
+  document.getElementById('cb-sub').textContent=x.cardSubtitle;
+  document.getElementById('lbl-again').textContent=x.btnAgain;
+  document.getElementById('lbl-skip').textContent=x.btnSkip;
+  document.getElementById('lbl-know').textContent=x.btnKnow;
+  buildStreak();updateProgFC();renderCard();show('fc-screen');
+}
+
+function renderCard(){
+  isRevealed=false;
+  const c=currentCards[cardIdx],x=tx();
+  document.getElementById('card-target-flag').textContent=x.targetFlag;
+  document.getElementById('card-target-word').textContent=c[x.targetLang];
+  document.getElementById('card-phonetic').textContent=learner==='en'?c.phonetic:'';
+  document.getElementById('card-ctx').textContent=c.context[x.targetLang]||c.context.en;
+  document.getElementById('card-hint').textContent=x.tapHint;
+  const back=document.getElementById('card-back');
+  back.classList.remove('revealed');
+  document.getElementById('card-back-flag').textContent=x.nativeFlag;
+  document.getElementById('card-back-word').textContent=c[x.nativeLang];
+  document.getElementById('card-back-label').textContent=x.revealLabel;
+  document.getElementById('btn-again').disabled=true;
+  document.getElementById('btn-know').disabled=true;
+  updateProgFC();
+}
+
+function handleCardClick(){
+  if(!isRevealed){
+    isRevealed=true;
+    document.getElementById('card-back').classList.add('revealed');
+    document.getElementById('card-hint').textContent='';
+    document.getElementById('btn-again').disabled=false;
+    document.getElementById('btn-know').disabled=false;
+  }
+}
+
+function nextCard(){if(cardIdx<currentCards.length-1){cardIdx++;renderCard();}else{showFCDone();}}
+function markKnow(){if(!isRevealed)return;updateStreakDot(cardIdx,true);known.push(cardIdx);nextCard();}
+function markAgain(){if(!isRevealed)return;updateStreakDot(cardIdx,false);again.push(cardIdx);nextCard();}
+
+function updateProgFC(){
+  const x=tx(),total=currentCards.length;
+  document.getElementById('fc-prog-lbl').textContent=x.cardOf(cardIdx+1,total);
+  document.getElementById('prog-fill').style.width=((cardIdx/total)*100)+'%';
+}
+function buildStreak(){
+  const r=document.getElementById('streak-row');r.innerHTML='';
+  for(let i=0;i<Math.min(currentCards.length,12);i++){const d=document.createElement('div');d.className='streak-dot';d.id='sd-'+i;r.appendChild(d);}
+}
+function updateStreakDot(i,ok){const d=document.getElementById('sd-'+i);if(d)d.classList.add(ok?'good':'bad');}
+function showFCDone(){
+  const x=tx();
+  document.getElementById('card-back').classList.remove('revealed');
+  document.getElementById('card-target-flag').textContent='🏔️';
+  document.getElementById('card-target-word').textContent=x.fcDoneWord;
+  document.getElementById('card-phonetic').textContent=x.fcDonePhonetic;
+  document.getElementById('card-ctx').textContent=x.knownReview(known.length,again.length);
+  document.getElementById('card-hint').textContent='';
+  document.getElementById('btn-again').disabled=true;
+  document.getElementById('btn-know').disabled=true;
+}
+
+function startQuiz(cat){
+  currentCat=cat;quizCards=shuffle(getPhrases(cat)).slice(0,10);
+  qIdx=0;qScore=0;qAnswered=false;
+  const x=tx();
+  document.getElementById('qz-cat-lbl').textContent=x.qzCatLbl;
+  document.getElementById('next-btn').textContent=x.nextBtn;
+  updateProgQuiz();renderQ();show('quiz-screen');
+}
+
+function renderQ(){
+  qAnswered=false;
+  const q=quizCards[qIdx],x=tx();
+  document.getElementById('q-label').textContent=x.qLabel;
+  document.getElementById('q-word').textContent=q[x.targetLang];
+  document.getElementById('q-lang').textContent=x.qLangLabel;
+  const correct=q[x.nativeLang];
+  const pool=getPhrases(currentCat).filter(p=>p.en!==q.en);
+  const opts=shuffle([correct,...shuffle(pool).slice(0,3).map(p=>p[x.nativeLang])]);
+  const grid=document.getElementById('ans-grid');grid.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='ans-btn';b.textContent=o;
+    b.onclick=()=>checkAns(b,o,correct);grid.appendChild(b);
+  });
+  document.getElementById('result-banner').className='result-banner';
+  document.getElementById('next-btn').className='next-btn';
+  updateProgQuiz();
+}
+
+function checkAns(btn,sel,correct){
+  if(qAnswered)return;qAnswered=true;
+  const x=tx();
+  document.getElementById('ans-grid').querySelectorAll('.ans-btn').forEach(b=>{
+    b.classList.add('disabled');
+    if(b.textContent===correct)b.classList.add('correct');
+    else if(b===btn&&sel!==correct)b.classList.add('wrong');
+  });
+  const banner=document.getElementById('result-banner');
+  if(sel===correct){qScore++;banner.textContent=x.correctMsg;banner.className='result-banner cb show';}
+  else{banner.textContent=x.wrongPrefix+correct;banner.className='result-banner wb show';}
+  document.getElementById('qz-score-badge').textContent=qScore+' / '+(qIdx+1);
+  document.getElementById('next-btn').className='next-btn show';
+}
+
+function nextQuestion(){qIdx++;if(qIdx>=quizCards.length)showScore();else renderQ();}
+
+function updateProgQuiz(){
+  const x=tx(),total=quizCards.length;
+  document.getElementById('qz-prog-lbl').textContent=x.qOf(qIdx+1,total);
+  document.getElementById('qz-prog-fill').style.width=((qIdx/total)*100)+'%';
+}
+
+function showScore(){
+  const x=tx(),pct=Math.round((qScore/quizCards.length)*100);
+  const [,,title]=x.scoreMsgs.find(([lo,hi])=>pct>=lo&&pct<hi);
+  document.getElementById('score-title').textContent=title;
+  document.getElementById('score-sub').textContent=x.scoreOf(qScore,quizCards.length);
+  document.getElementById('score-pct').textContent=pct+'%';
+  document.getElementById('score-lbl').textContent=x.scoreLbl;
+  document.getElementById('btn-retry').textContent=x.retryBtn;
+  document.getElementById('btn-home').textContent=x.homeBtn;
+  const ring=document.getElementById('score-ring'),circ=264;
+  ring.style.strokeDashoffset=circ;
+  setTimeout(()=>{ring.style.transition='stroke-dashoffset 1s ease';ring.style.strokeDashoffset=circ-(circ*pct/100);},100);
+  show('score-screen');
+}
+
+function retryQuiz(){startQuiz(currentCat);}
+buildCatGrid();
+</script>
+</body>
+</html>
